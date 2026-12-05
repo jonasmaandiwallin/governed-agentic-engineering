@@ -1,9 +1,9 @@
 ---
 document_title: "Governed Engineering Memory Standard"
-version: "v0.14"
+version: "v0.16"
 status: "draft"
 created: "2026-10-13"
-last_updated: "2026-11-22"
+last_updated: "2026-12-05"
 author: "Tooling & Architecture"
 framework:
   name: "Governed Agentic Engineering (GAE)"
@@ -67,7 +67,7 @@ Four properties follow:
 | [dependency] | A reference by which one document in the [governed corpus] relies on another, so that a change to the one can change what the other means. The [instance appendix] says which references count |
 | [report path] | The path by which an implementation agent's session reports to the [architect] (GIP) |
 | taxonomy | An optional set of tags a [retro parser] assigns to an entry by matching its text. A taxonomy tag is never a pattern name (§3.2) |
-| [retro parser], [decision log parser], [learnings function], [pattern triage], [consult metric] | Tools of the classes in §8 |
+| [retro parser], [decision log parser], [learnings function], [pattern triage], [consult metric], [working-file check] | Tools of the classes in §8 |
 | [retro key registry] | The table that maps each agent's retro key to its canonical name (GAL §7 row 11) |
 | [classification set], [decision type set] | The closed set a decision entry takes its classification from, with the alias table that maps written values to it; and the closed set of types a tool acts on, each with its exact form (§4.2) |
 | [triage threshold] | The count of undisposed occurrences of a named pattern at which [pattern triage] opens a backlog item (§6.2) |
@@ -170,6 +170,8 @@ An entry is written in the same session as each of these events:
 
 The [instance appendix] may add events. It may not remove one.
 
+A working file holds state and states no rule: a status file, a measurement log, a checkpoint record. A file that states how the [system]'s agents work — an agent's instructions, a process rule, a boundary, a tool's binding — is a [governance document] whatever the [instance appendix] calls it. Where the [instance appendix] names a working file, it names with it the [working-file check] that reads the file's form at each change (§8) and the event at which its content is reviewed, and event 2 does not apply to it. A working file for which no event of review is named is a [governance document].
+
 ## 5. The learnings function
 
 ### 5.1 What a reader is given
@@ -230,6 +232,7 @@ The [instance appendix] binds each class to a tool. A tool that does not meet th
 | [learnings function] | The rows of §5 for one [backlog item ID] | The [database] | The rows of §5.1, at most [learnings cap], with the truncation row when it cuts; read tracking recorded | A cut without the truncation row; an entry that declares no pattern returned as a learning; a change to any entry beyond read tracking |
 | [pattern triage] | Backlog items for patterns at [triage threshold]; the list of regressions | The [database], its dispositions, and the status of each carrier item (open or closed, Backlog Standard §3) | Every named pattern at threshold given an item as §6.2 says, or shown as carried by an open item; every regression listed, and its countermeasure's item reopened | A taxonomy reading counted as an occurrence; a pattern at threshold neither opened nor carried; a regression left out; a new item opened where a closed item carries the pattern or the regression |
 | [consult metric] | For each read entry, whether its pattern recurred, was disposed or regressed after the read; unread entries by agent and pattern | The [database] with read tracking | A report over every entry with read tracking | An entry without read tracking counted as read; an empty report presented as "all learnings applied" |
+| [working-file check] | Whether a working file has the form the [instance appendix] gives it (§4.3) | The working file at the change, its form | Every field the form requires present and well-formed; every reference in the file — a commit, a path, an item ID — resolving | A file it did not read reported as checked; a reference passed without being resolved; a check over zero fields reported as clean |
 
 **Zero result.** For every tool in the table, a missing input, an empty input, or a count of zero where the logs plainly hold entries is a hard failure, never a reported value. A zero that a broken reader produced looks the same as a zero the logs hold, and only the failure tells them apart.
 

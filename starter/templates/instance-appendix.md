@@ -9,7 +9,7 @@ gae-template-header:
   editor: "Jonas Maandi Wallin"
   contact: "https://www.linkedin.com/in/jonasmaandiwallin"
   license: "CC-BY-4.0"
-  template_version: "v0.17"
+  template_version: "v0.18"
   repository: "https://github.com/jonasmaandiwallin/governed-agentic-engineering"
   path: "starter/templates/instance-appendix.md"
 This license covers the template as published. The file you write from it is your own
@@ -190,7 +190,8 @@ Separation check: [contract author] ≠ [contract auditor]; the [reviewer] revie
 | Agent names that can be mistaken for a role's name, and which each means (GAL §3) | |
 | G2 over one route: the step that writes both copies (GAL §4.2 G2) | |
 | Agents started by a line that names a file that does not bind (GAL §4.2) | |
-| Paths a prompt names that do not exist at the commit: declared before the change that creates them, or under a folder version control ignores, each by its full path (GAL §10 p. 5) | |
+| Paths a prompt names that do not exist at the commit: declared before the change that creates them, with the backlog item that creates each, or under a folder version control ignores, each by its full path (GAL §10 p. 5) | |
+| The [architect]'s sensors and their reads, and the register of sessions, bound or `not built` (GAL §4.2) | |
 | [learnings function] | |
 | [invariant inventory] | |
 | [prefix] | |
@@ -387,6 +388,7 @@ The mismatch answer (Handoff Standard §6 p. 1) and the forms of the closure ver
 | Tool | Binding |
 |---|---|
 | [write guard] | per repository |
+| Agents with a shell whose surface no sandbox holds, named as held by instruction and review only (Boundary §6) | |
 
 ---
 
@@ -412,8 +414,11 @@ The mismatch answer (Handoff Standard §6 p. 1) and the forms of the closure ver
 | [learnings function] | |
 | [pattern triage] | |
 | [consult metric] | |
+| [working-file check] | one per working file, or `not built` where none is named |
 
 **Decision-log events this installation adds** (GEM §4.3 allows additions, never removals). List them here.
+
+**Working files** (GEM §4.3). Each file that holds state and states no rule — a status file, a measurement log, a checkpoint record — with its form, the [working-file check] that reads the form at each change, and the event at which its content is reviewed. A file that states how the agents work cannot be listed here.
 
 **Tables declared as the record** (GEM §2.3). For each store kept as a table: the store, the table, whether its refusal of updates and deletes is built (trigger or permission) or held by instruction, the check that the refusal holds and when it runs, and the export a role without the store reads. Write `none — every store is a file` when that holds.
 
@@ -432,6 +437,7 @@ The mismatch answer (Handoff Standard §6 p. 1) and the forms of the closure ver
 | [derivation class set] | |
 | [derivation definitions] | |
 | [reference form] | |
+| The review a change of value gets, a text or a mode included (Registry §4.2) | |
 
 | Tool | Binding |
 |---|---|
@@ -467,6 +473,7 @@ The mismatch answer (Handoff Standard §6 p. 1) and the forms of the closure ver
 | [link check] | |
 | [citation check] | |
 | [provenance check] | |
+| [graph search] | |
 
 **Which links are checked, and when** (Truth Chain Standard §5). State it here.
 

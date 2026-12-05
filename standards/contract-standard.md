@@ -1,9 +1,9 @@
 ---
 document_title: "Contract Standard"
-version: "v0.9"
+version: "v0.12"
 status: "draft"
 created: "2026-10-12"
-last_updated: "2026-11-22"
+last_updated: "2026-12-05"
 author: "Tooling & Architecture"
 framework:
   name: "Governed Agentic Engineering (GAE)"
@@ -163,6 +163,8 @@ An orientation document governs no behaviour: it carries no invariants, enforcem
 ## Architectural Position
 ```
 
+A document that an implementation builds lists the assumptions about the environment that its rules rest on — a platform and its surface, an edition or licence, an external interface not yet read in its own documentation, a cost — each marked confirmed by the [owner] or open, or states that its rules rest on none. The list or the statement stands in `## Scope` for a document in the contract order (§4.3, §4.4), in `## Boundary Definition` for a `clause` (§4.5), and in `## Assumptions and Limitations` for a `model-spec` (§4.7); for such a document the section is not omitted. A document with an open assumption, or without that list or statement, is not dispatched (GIP §4.2).
+
 ### 4.4 Registry
 
 The contract order, with additional H2 sections permitted between `## Core Assertions` and `## Invariants`. The [instance appendix] lists the permitted names; another name needs an appendix change. Additional sections carry data, never enforcement-grade language — constraints stand in `## Invariants` and `## Enforcement Rules`.
@@ -256,7 +258,7 @@ Within a domain, documents are read by `priority`, highest first. The full readi
 ### 6.2 Supersession and duplicates
 
 - A document with `status: deprecated` has a non-null `superseded_by`, and `superseded_by` names an existing slug.
-- No two documents share a canonical name, share domain ownership without explicit layering, or carry the same semantic responsibility. Overlap is resolved by renaming one document, or by deprecating one with `superseded_by` pointing to the other.
+- One responsibility, one document. No two documents share a canonical name, share domain ownership without explicit layering, or carry the same semantic responsibility, and no document carries the rules of two parts that can change apart. An `architecture` document or a [constitution] names the parts and their boundaries and points to each part's contract; a part of [system] with rules of its own has a contract of its own before it is built, and a part not built has none. Whether a tool the [architect] writes for the governance system, outside GIP (GIP §1, Scope), is such a part, the [instance appendix] says. Overlap is resolved by renaming one document, or by deprecating one with `superseded_by` pointing to the other; a document that carries two parts is split.
 
 The [post-processor] detects the conflicts in §6.1 and §6.2 and reports them (§9).
 
@@ -268,7 +270,9 @@ A contract states behavioural rules and invariants. Data schemas, field definiti
 
 ### 7.2 Governed values
 
-A numeric value in a body that represents a tunable boundary — a limit, threshold, score, window or cutoff — references its key in the [registry]. A hardcoded tunable value is a violation whether or not the [registry] holds a matching key: without a key the value is both hardcoded and unmanaged, and the fix is a [registry] entry. Definitional constants of the domain are exempt. An assertion that implies a quantity the document does not state — "too high", "shortly after", "enough" — is a finding: the quantity is stated and, where it is tunable, keyed.
+A value in a body that [system] varies references its key in the [registry] (Registry Standard §1): a number that sets a tunable boundary — a limit, threshold, score, window or cutoff — a text that [system] shows its users or sends to a model as instruction, the mode in which a reply is made (a fixed text, a model's text, or a model's text followed by a fixed text), and the model a part runs on. What varies is a governed value; the structure around it is what the contract fixes. A hardcoded governed value is a violation whether or not the [registry] holds a matching key: without a key the value is both hardcoded and unmanaged, and the fix is a [registry] entry. Definitional constants of the domain are exempt. An assertion that implies a quantity the document does not state — "too high", "shortly after", "enough" — is a finding: the quantity is stated and, where it is tunable, keyed.
+
+A contract for a model component — a part of a running [system] where a model produces what [system] says or does — states that text the component reads from its inputs, such as documents, records and a user's message, is content and never instruction.
 
 ### 7.3 Language
 
@@ -316,13 +320,13 @@ last_audit:
 ### 8.4 Updating and promotion
 
 - The [auditor] writes `last_audit` immediately after delivering a verdict, with the `version` it actually read, and stores the full report at [audit report path]. Reports are append-only: a new audit is a new file, and no report is deleted. Where the [auditor] cannot write the document's store, the agent that commits the audited document writes `last_audit` from the [auditor]'s report, with the `version` the [auditor] read.
-- No document enters the canonical corpus without a `full` audit with an approving verdict. The audit is on the document's current `version`; for a record without `version`, the [owner] decides whether it covers the current text (§8.2). The [owner]'s decision never replaces the `full` type or the approving verdict: a record of a `standard` or `deep` audit, or with `needs-work` or `needs-review`, is not a basis for promotion. The [author] never approves its own document.
+- No document enters the canonical corpus without a `full` audit with an approving verdict. The audit is on the document's current `version`; for a record without `version`, the [owner] decides whether it covers the current text (§8.2). The [owner]'s decision never replaces the `full` type or the approving verdict: a record of a `standard` or `deep` audit, or with `needs-work` or `needs-review`, is not a basis for promotion. The [author] never approves its own document. A document of type `constitution`, `architecture`, `contract`, `registry`, `clause` or `model-spec` — the types that state what [system] does — also needs the [owner]'s own attestation of the version audited; a `framework`, `appendix`, `orientation` or `governance` document does not. The [owner] never delegates it: an attestation given by another party on the owner's behalf is no attestation. Each promotion of such a document, of its first version and of every later one, writes an entry in the decision log (GEM Standard §4.3) that records the attestation: the document, the version attested, and that the [owner] gave it in person.
 - A document written after what it describes was built is audited against what is built, not only against the corpus.
 - A `full` audit of a `constitution` or an `architecture` document also reads the Truth Chain's order and the [instance appendix], since both documents bind what the appendix binds.
 
 ### 8.5 What the auditor and the author owe
 
-- **The [auditor] blocks what it finds** in a document about to become canonical, whenever the defect came in. "Pre-existing" is not a verdict.
+- **The [auditor] blocks what it finds** in a document about to become canonical, whenever the defect came in. "Pre-existing" is not a verdict. A contract is read for whether it can be built, not only for whether it is consistent: every external service the `architecture` document names has its settings and credentials named in a contract — a setting by its [registry] key, a credential by the name [system] reads it under, never its value.
 - **Every advisory finding ends as FIX or DROP**, and the [architect] validates each DROP before the document is promoted.
 - **Change scope.** A change covers every statement it makes false, in the document and in the documents that depend on it, and a correction that changes behaviour is flagged as one. A rewrite that only normalises form keeps every rule: the normative statements are counted before and after, and the counts match.
 - **The [author]'s self-check** runs the [auditor]'s checklist over the whole document before handover (GAL §9.8 p. 4).
@@ -344,7 +348,7 @@ The [instance appendix] binds each class to a tool. A tool that does not meet th
 | [post-processor] | Automatic `depends_on` candidates (marked unverified), `referenced_by` propagation, the conflicts in §6.1–§6.2, stale `depends_on_exclude` entries | The whole [contract corpus] | A report listing every conflict and every unverified entry; in strict mode, no conflict | Zero documents scanned; an unverified entry reported as verified; a conflict left out of the report |
 | [index generator] | The [index]: slug, title, domain, layer, version, priority, in reading order (§5) | The whole [contract corpus] and the [domain taxonomy] | An index that lists every canonical document | An empty index; an index edited by hand |
 | [conversion tool] | Canonical documents from source material in another format, where [system] has such sources | The source material | Output that meets this standard before it is canonical | Output treated as canonical before the [auditor]'s approval |
-| [completeness gate] | Whether the implementation consumes and tests each normative statement and each [registry] key a contract cites (GIP §6) | A contract and the implementation | Every statement and key accounted for | A statement it cannot read counted as covered |
+| [completeness gate] | Whether the implementation consumes and tests each normative statement and each [registry] key a contract cites (GIP §6) | A contract, the implementation, and the gate's previous result on the main branch | Every statement and key accounted for, per contract; a canonical contract with no implementation now — no statement consumed and no key read — and none in the previous result reported as `not built`, a state and not a failure; a contract whose implementation exists reported complete or incomplete; a contract that was complete in the previous result and is not now, its implementation removed included, reported as lost | A statement it cannot read counted as covered; a contract never implemented reported as lost; a contract implemented now, or in the previous result, reported as `not built` |
 
 ## 10. Maintenance
 

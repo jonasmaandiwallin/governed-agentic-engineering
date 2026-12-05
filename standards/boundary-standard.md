@@ -1,9 +1,9 @@
 ---
 document_title: "Boundary Standard"
-version: "v0.4"
+version: "v0.6"
 status: "draft"
 created: "2026-10-13"
-last_updated: "2026-11-07"
+last_updated: "2026-12-05"
 author: "Tooling & Architecture"
 framework:
   name: "Governed Agentic Engineering (GAE)"
@@ -114,9 +114,11 @@ The [instance appendix] binds each class to a tool for each repository. A reposi
 
 | Class | Measures or produces | Input | Passes | Never passes |
 |---|---|---|---|---|
-| [write guard] | Whether a write falls inside the writing agent's [write surface] | The write, the agent that makes it, the [write surface] declaration | A write outside the surface refused before it lands, with the agent and the path named; a write inside it passed | A write outside the surface passed; a guard that passes everything because it read no surface (a missing or empty declaration); a guard that knows the paths but not which agent writes, reported as guarding per agent |
+| [write guard] | Whether a write falls inside the writing agent's [write surface] | The write, the agent that makes it, the [write surface] declaration | A write outside the surface refused before it lands, with the agent and the path named; a write inside it passed | A write outside the surface passed; a guard that passes everything because it read no surface (a missing or empty declaration); a guard that passes a write because the guard itself failed to run; a guard that knows the paths but not which agent writes, reported as guarding per agent; a guard that sees only an agent's file-writing tools, or reads its shell commands, reported as guarding an agent that has a shell |
 
-In a product repository, the GIP standard's [write gate] is a [write guard] for the implementation roles. Its own requirements (GIP §3) come in addition.
+**An agent with a shell.** A guard that sees only the file-writing tools does not see the shell, and a guard that reads the shell's commands to find the writes is passed by a command it does not parse. For an agent with a shell the [write guard] is a sandbox the operating system enforces, or the [instance appendix] names the agent's surface as held by instruction and review only, which is detection and not a stop.
+
+In a product repository, the GIP standard's [write gate] is a [write guard] for the implementation roles. Its own requirements (GIP §3) come in addition, and GIP §3 gives the same answer for an agent with a shell.
 
 **Zero result.** A [write guard] that reads a missing or empty declaration fails closed or fails loudly. It never passes writes by default.
 

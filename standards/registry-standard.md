@@ -1,9 +1,9 @@
 ---
 document_title: "Registry Standard"
-version: "v0.7"
+version: "v0.9"
 status: "draft"
 created: "2026-10-13"
-last_updated: "2026-11-22"
+last_updated: "2026-12-05"
 author: "Tooling & Architecture"
 framework:
   name: "Governed Agentic Engineering (GAE)"
@@ -40,7 +40,7 @@ path: "standards/registry-standard.md"
 
 ## 1. Purpose and scope
 
-A number written into a contract, or into the code that implements it, goes stale where it stands. When the value changes, every copy has to be found, and the copy nobody found keeps the old value. This standard defines the registry: the one store of the values that a [system]'s contracts govern. It covers the form of an entry, how a contract and an implementation reference an entry, how an entry is added, changed, deprecated and removed, and what the tools that write and read the registry must guarantee.
+A value written into a contract, or into the code that implements it, goes stale where it stands. When the value changes, every copy has to be found, and the copy nobody found keeps the old value. A governed value is whatever [system] varies: a number that sets a boundary, a text that [system] shows its users or sends to a model as instruction, the mode in which a reply is made, the model a part runs on (Contract Standard §7.2). A text is governed in named blocks, one key per block, so that one block changes without the others. This standard defines the registry: the one store of the values that a [system]'s contracts govern. It covers the form of an entry, how a contract and an implementation reference an entry, how an entry is added, changed, deprecated and removed, and what the tools that write and read the registry must guarantee.
 
 The Contract Standard owns the rule that a contract cites a governed value by key and never inline (Contract Standard §7.2), and it owns the [completeness gate] (Contract Standard §9). The GIP standard owns how an implementation reads the registry before and during a build (GIP §4.2, point 2). The GEM standard owns the form of the log entry that a change writes (GEM §4.1). This standard owns the registry itself.
 
@@ -103,7 +103,7 @@ The [derivation class set] is closed, and its classes are defined in one place, 
 ## 3. References
 
 - A [contract] cites a governed value by its key, in the [reference form]. The value itself never stands in the contract (Contract Standard §7.2).
-- An [implementation] reads a governed value by key from the [registry] or the [database]. A literal in code that equals a registry value is a hardcode, whether or not the key exists.
+- An [implementation] reads a governed value by key from the [registry] or the [database]. A literal in code that equals a registry value is a hardcode, whether or not the key exists; so is a sentence of instruction to a model, or a text shown to users, written in code. Where a reply is built from several blocks, the code holds their keys and the order of assembly, never their text.
 - A key that a [contract] cites exists in the [registry]. A citation of a key that does not exist is a defect in the contract.
 - Keys that share one formula, one source or one concept, such as the coefficients of one curve or the tiers of one threshold, form a family. A [contract] names every key of a family in the [reference form], even where it explains the family or cites its evidence once. A description of the family is not a citation of its keys.
 
@@ -146,7 +146,7 @@ The [instance appendix] binds each class to a tool. A tool that does not meet th
 |---|---|---|---|---|
 | [registry sync] | The [database] brought to the [registry] | The whole [registry], the [database] | Every entry read, or named in the report when it cannot be read; every field written as the file states it; every incomplete entry named; removed keys removed; both differences of §5 reported; a failed write reported as a failure | An entry skipped without a report; a value written that the file does not hold, or a field the file holds left unwritten; a write reported as done when it was not; a sync from zero entries |
 | [registry reader] | One governed value, by key | A key | The value and its fields; a deprecated key marked | An unknown key answered with an empty or default value |
-| [code sweep] | Literals in the [implementation] that equal a registry value or carry a key's name without reading it (§3) | The [implementation]'s code, the [registry] | Every such literal named, with its file and the key it matches; every key the code reads that is not in the [registry] named | A literal passed because its file was not read; a sweep over zero files or zero keys reported as clean |
+| [code sweep] | Literals in the [implementation] that equal a registry value or carry a key's name without reading it, and texts the code sends to a model as instruction or shows to users without reading them from the [registry] (§3) | The [implementation]'s code, the [registry] | Every such literal named, with its file and the key it matches; every such text named with its file, whether or not a key matches it; every key the code reads that is not in the [registry] named | A literal passed because its file was not read; a sweep over zero files or zero keys reported as clean |
 | [hardcode sweep] | Values in a [contract] that should cite a key | A [contract], the [registry] | Every governed value written inline named, with the key it matches if one exists; every cited key checked to exist | A document passed because it was not read; a cited key that does not exist passed; a sweep over zero documents reported as clean |
 | [completeness gate] | As in Contract Standard §9 | | | |
 

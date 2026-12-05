@@ -1,9 +1,9 @@
 ---
 document_title: "Truth Chain Standard"
-version: "v0.10"
+version: "v0.11"
 status: "draft"
 created: "2026-10-13"
-last_updated: "2026-11-22"
+last_updated: "2026-12-05"
 author: "Tooling & Architecture"
 framework:
   name: "Governed Agentic Engineering (GAE)"
@@ -68,7 +68,7 @@ Four properties follow:
 | [evidence tier set] | The ordered closed set of evidence strength levels |
 | [decision log] | As in the GEM standard |
 | [database] | The store that mirrors the [evidence registry] for queries |
-| [evidence sync], [link check], [citation check], [provenance check], [completeness gate] | Tools of the classes in §6 |
+| [evidence sync], [link check], [citation check], [provenance check], [graph search], [completeness gate] | Tools of the classes in §6 |
 | [instance appendix] | The document that binds this standard's placeholders to one installation |
 
 ## 2. Levels and authority
@@ -185,6 +185,7 @@ The [instance appendix] binds each class to a tool. A tool that does not meet th
 | [link check] | Whether every link of §3.1 that the tool covers names an entry that exists and is in force | The statements that hold links, the [evidence registry] | Every link to a missing, retracted or superseded entry named, with the statement that holds it | A link passed because its target was not read; a check over zero statements reported as clean |
 | [citation check] | Whether a [contract]'s declared evidence and its cited evidence are the same set | The [contract] corpus | Every ID declared but not cited, and every ID cited but not declared, named | A contract passed because it was not read; a check over zero contracts reported as clean |
 | [provenance check] | Whether an [evidence registry] entry agrees with its source | The entries, their sources | Every entry whose citation does not resolve, or whose fields disagree with the source, named; two entries for one source named | An entry marked as checked without its source read |
+| [graph search] | An answer from the governed evidence graph (§3.3) | A question, the graph | The answer with the count of nodes searched and the count left out because they cannot yet be searched; an empty answer that says what was read | A search over zero nodes reported as an answer; a match dropped without being counted; an empty answer reported as an absence without the search that found nothing |
 | [completeness gate] | The link from [contract] to [implementation], as in Contract Standard §9 | As in Contract Standard §9 | As in Contract Standard §9 | As in Contract Standard §9 |
 
 **Zero result.** For every tool in the table, a missing input, an empty input, or a count of zero where the input plainly holds entries is a hard failure, never a reported value.
